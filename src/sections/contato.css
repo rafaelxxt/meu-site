@@ -1,0 +1,183 @@
+/* 7. contato: formulário de três campos à esquerda, canais diretos à direita */
+.contato {
+  padding: 18vh var(--margem) 15vh;
+}
+.contato__topo {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  align-items: end;
+  margin-bottom: clamp(42px, 7vh, 76px);
+}
+.contato__topo .titulo { grid-column: 1 / span 5; }
+.contato__topo .corpo { grid-column: 7 / span 5; max-width: 38ch; }
+
+.contato__grade {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  align-items: start;
+}
+.form { grid-column: 1 / span 7; }
+.form__campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 22px;
+}
+.contato__direto {
+  grid-column: 9 / span 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.contato__rotulo {
+  margin-bottom: 10px;
+  font-stretch: var(--ui-largura);
+  font-size: var(--t-pequeno);
+  color: var(--tinta-3);
+}
+.canal.is-pendente { color: var(--tinta-3); }
+.contato__nota {
+  margin-top: 18px;
+  max-width: 30ch;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--tinta-3);
+}
+
+/* campo: rótulo pequeno, valor, fio embaixo (o fio acende no foco) */
+.campo { position: relative; display: block; min-width: 0; }
+.campo__rotulo {
+  display: block;
+  margin-bottom: 6px;
+  font-stretch: var(--ui-largura);
+  font-weight: 450;
+  font-size: 12.5px;
+  color: var(--tinta-3);
+  transition: color var(--t-micro) var(--ease-snap);
+}
+.campo__input {
+  display: block;
+  width: 100%;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-stretch: var(--lead-largura);
+  font-size: 17px;
+  color: var(--tinta);
+  outline: none;
+  box-shadow: inset 0 -1px 0 var(--fio-forte);
+  caret-color: var(--acento);
+}
+textarea.campo__input {
+  height: auto;
+  min-height: 84px;
+  padding: 10px 0 8px;
+  line-height: 1.45;
+  resize: vertical;
+}
+.campo__input::placeholder { color: var(--tinta-3); opacity: 0.75; }
+.campo__linha {
+  display: block;
+  height: 1px;
+  margin-top: -1px;
+  background: var(--acento);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s var(--ease-out);
+}
+.campo:focus-within .campo__linha,
+.campo.is-erro .campo__linha { transform: scaleX(1); }
+.campo:focus-within .campo__rotulo,
+.campo.is-cheio .campo__rotulo { color: var(--tinta-2); }
+.campo__erro {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  padding-top: 5px;
+  font-size: 12.5px;
+  color: var(--acento);
+  opacity: 0;
+  transform: translateY(-3px);
+  transition: opacity var(--t-micro) var(--ease-snap), transform var(--t-micro) var(--ease-snap);
+}
+.campo.is-erro .campo__erro { opacity: 1; transform: none; }
+.campo.is-treme { animation: treme 0.42s var(--ease-snap); }
+@keyframes treme {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+
+.campo--mensagem { margin-top: 32px; }
+.form__pe {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 34px;
+}
+.form__nota {
+  max-width: 36ch;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--tinta-3);
+}
+.form__aviso {
+  margin-top: 22px;
+  padding: 12px 16px;
+  border: 1px solid var(--fio-forte);
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--tinta-2);
+}
+.form__aviso[hidden] { display: none; }
+.form__aviso.is-aceso { animation: acende 1.2s var(--ease-out); }
+@keyframes acende {
+  0% { border-color: var(--acento); box-shadow: 0 0 0 0 var(--acento-brilho); }
+  100% { border-color: var(--fio-forte); box-shadow: 0 0 0 0 transparent; }
+}
+.form__aviso code {
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  font-size: 0.92em;
+  color: var(--tinta);
+}
+.form__ok {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 22px;
+  font-stretch: var(--lead-largura);
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.4;
+  color: var(--tinta);
+}
+.form__ok[hidden] { display: none; }
+.form__ok .ponto { margin-top: 0.55em; }
+.form__ok .link { font-size: inherit; font-stretch: inherit; }
+
+@media (max-width: 760px) {
+  .contato { padding: 12vh var(--margem) 10vh; }
+  .contato__topo { display: block; }
+  .contato__topo .corpo { margin-top: 18px; }
+  .contato__grade { display: block; }
+  .form { width: 100%; }
+  .form__campos { grid-template-columns: 1fr; row-gap: 30px; }
+  .form__pe { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .contato__direto {
+    margin-top: 44px;
+    padding-top: 26px;
+    border-top: 1px solid var(--fio);
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campo.is-treme, .form__aviso.is-aceso { animation: none; }
+}

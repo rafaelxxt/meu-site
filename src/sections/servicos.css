@@ -1,0 +1,74 @@
+/* 2. serviços: o globo fica no meio da tela (camada fixa) e os seis blocos passam pelos lados */
+.servicos {
+  position: relative;
+  height: 580vh;
+}
+.servicos__bloco {
+  position: absolute;
+  /* a coluna vai da margem até perto do globo */
+  width: calc((100vw - var(--globo-servicos, 600px)) / 2 - var(--margem) - 36px);
+  top: calc(38vh + var(--i, 0) * 92vh);
+}
+.servicos__bloco--esq { left: var(--margem); }
+.servicos__bloco--dir { right: var(--margem); }
+/* só na composição de duas colunas (ao lado do globo); no empilhado o título usa o tamanho da seção */
+@media (min-width: 1101px) {
+  .servicos__bloco .titulo { font-size: min(var(--t-titulo), max(18px, calc(((100vw - var(--globo-servicos, 600px)) / 2 - var(--margem) - 36px) / 8.2))); }
+}
+.servicos__indice {
+  margin-bottom: 16px;
+  font-stretch: var(--ui-largura);
+  font-size: var(--t-pequeno);
+  letter-spacing: 0.12em;
+  color: var(--tinta-3);
+}
+.servicos__bloco .titulo { margin-bottom: 20px; }
+.servicos__bloco .corpo { max-width: 30ch; }
+
+.servico__acao {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 20px;
+  font-stretch: var(--ui-largura);
+  font-weight: 450;
+  font-size: var(--t-ui);
+  color: var(--tinta);
+  transition: color var(--t-micro) var(--ease-snap);
+}
+.servico__acao svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--t-micro) var(--ease-snap);
+}
+:where(html:not(.is-scrolling)) .servico__acao:hover,
+.servico__acao.is-toque,
+.servico__acao:focus-visible { color: var(--acento); }
+:where(html:not(.is-scrolling)) .servico__acao:hover svg,
+.servico__acao.is-toque svg,
+.servico__acao:focus-visible svg { transform: translateX(4px); }
+
+@media (max-width: 1100px) {
+  .servicos {
+    height: auto;
+    padding: 64vh var(--margem) 22vh;
+  }
+  .servicos__bloco {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: auto;
+  }
+  .servicos__bloco + .servicos__bloco { margin-top: 13vh; }
+  .servicos__bloco .corpo { max-width: 34ch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .servico__acao, .servico__acao svg { transition: none; }
+}

@@ -7,22 +7,22 @@
   <meta name="description" content="Criação de sites profissionais, experiências 3D, animações e landing pages sob medida. A RS DIGITAL desenha e desenvolve a presença digital da sua marca.">
   <meta name="theme-color" content="#090b10">
   <meta name="color-scheme" content="dark">
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml">
 
-  <!-- Compartilhamento. og:url e og:image absolutos dependem do domínio final: troque [preencher-dominio] ao publicar.
-       (O caminho relativo funciona em pré-visualização; o ideal é a URL completa.) -->
+  <!-- Compartilhamento. URLs absolutas, como os leitores de rede social exigem. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="RS DIGITAL">
+  <meta property="og:url" content="https://rafaelxxt.github.io/meu-site/">
   <meta property="og:title" content="RS DIGITAL | Criação de Sites Profissionais e Experiências 3D">
   <meta property="og:description" content="Sites, experiências 3D, animações e landing pages sob medida. Do primeiro traço ao lançamento.">
-  <meta property="og:image" content="./og-rs-digital.jpg">
+  <meta property="og:image" content="https://rafaelxxt.github.io/meu-site/og-rs-digital.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="RS DIGITAL | Criação de Sites Profissionais e Experiências 3D">
   <meta name="twitter:description" content="Sites, experiências 3D, animações e landing pages sob medida. Do primeiro traço ao lançamento.">
-  <meta name="twitter:image" content="./og-rs-digital.jpg">
+  <meta name="twitter:image" content="https://rafaelxxt.github.io/meu-site/og-rs-digital.jpg">
 
   <script type="application/ld+json">
   {
@@ -38,9 +38,12 @@
 
   <!-- primeira pintura: nunca a página crua. A folha do site vem em <link> (segura a pintura até chegar), nunca pelo JS.
        Nada transiciona até a página assentar. -->
-  <style>html{background:#090b10}body{margin:0}html:not(.assentou) *,html:not(.assentou) :before,html:not(.assentou) :after{transition:none!important}</style>
-  <script type="module" crossorigin src="./assets/principal-DG7FGliX.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/principal-BgVQSnLa.css">
+  <style>
+    html { background: #090b10; }
+    body { margin: 0; }
+    html:not(.assentou) *, html:not(.assentou) ::before, html:not(.assentou) ::after { transition: none !important; }
+  </style>
+  <link rel="stylesheet" href="/src/styles/site.css">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -69,401 +72,28 @@
     <li data-lat="-33.9" data-lon="151.2">Sydney</li>
   </ol>
 
-  <header class="nav" data-nav>
-  <nav class="nav__grupo nav__grupo--esq" aria-label="Seções">
-    <a class="link" href="#servicos">Serviços</a>
-    <a class="link" href="#experiencias">Experiências</a>
-    <a class="link" href="#portfolio">Portfólio</a>
-    <a class="link" href="#processo">Processo</a>
-  </nav>
-  <a class="nav__marca" href="#topo" aria-label="RS DIGITAL, voltar ao topo">
-    <span class="nav__ponto" aria-hidden="true"></span>
-    <span class="nav__marca-rs">RS</span><span class="nav__marca-nome">DIGITAL</span>
-  </a>
-  <div class="nav__grupo nav__grupo--dir">
-    <a class="link" href="#sobre">Sobre</a>
-    <a class="botao nav__cta" href="#contato" data-wa="Olá, Rafael! Vim pelo site da RS DIGITAL e quero conversar sobre um projeto."><span class="rola" data-texto="Falar no WhatsApp">Falar no WhatsApp</span></a>
-  </div>
-  <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="rola" data-texto="Menu">Menu</span></button>
-</header>
-
-<!-- o menu de tela cheia do celular (abre pelo botão Menu da nav) -->
-<div class="menu" id="menu" hidden>
-  <nav class="menu__links" aria-label="Menu">
-    <a class="menu__link" href="#servicos"><span>Serviços</span></a>
-    <a class="menu__link" href="#experiencias"><span>Experiências</span></a>
-    <a class="menu__link" href="#portfolio"><span>Portfólio</span></a>
-    <a class="menu__link" href="#processo"><span>Processo</span></a>
-    <a class="menu__link" href="#sobre"><span>Sobre</span></a>
-    <a class="menu__link" href="#contato"><span>Contato</span></a>
-  </nav>
-  <div class="menu__pe">
-    <a class="link" href="#contato">Contato</a>
-    <a class="botao" href="#contato" data-wa="Olá, Rafael! Vim pelo site da RS DIGITAL e quero conversar sobre um projeto."><span class="rola" data-texto="Falar no WhatsApp">Falar no WhatsApp</span></a>
-  </div>
-</div>
-
+  <!-- @secao nav -->
 
   <main id="conteudo">
 
-    <!-- 1. HERO -->
-<section class="hero" id="topo" data-secao="hero">
-  <p class="palavra hero__palavra" aria-hidden="true" data-palavra>MUNDO</p>
-  <h1 class="hero__lead">
-    <span class="linha"><span>Design e código</span></span>
-    <span class="linha"><span>para marcas que não</span></span>
-    <span class="linha"><span>podem parecer comuns.</span></span>
-  </h1>
-  <p class="hero__nota">
-    <span class="linha"><span>Projetos sob medida,</span></span>
-    <span class="linha"><span>do zero ao lançamento.</span></span>
-  </p>
-  <div class="hero__acoes">
-    <a class="botao" href="#contato" data-wa="Olá, Rafael! Vim pelo site da RS DIGITAL e quero conversar sobre um projeto."><span class="rola" data-texto="Falar no WhatsApp">Falar no WhatsApp</span></a>
-    <a class="botao-seta" href="#portfolio" aria-label="Ver o portfólio">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg>
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg>
-    </a>
-  </div>
-</section>
+    <!-- @secao hero -->
 
+    <!-- @secao servicos -->
 
-    <!-- 2. SERVIÇOS: o globo fica no meio e os seis serviços passam pelos lados, um por vez -->
-<section class="servicos" id="servicos" data-secao="servicos">
-  <div class="servicos__bloco servicos__bloco--esq" style="--i: 0" data-revela>
-    <p class="servicos__indice">01</p>
-    <h2 class="titulo">
-      <span class="linha"><span>Sites</span></span>
-      <span class="linha"><span>profissionais.</span></span>
-    </h2>
-    <p class="corpo">Institucional, portfólio ou vitrine de produto: estrutura clara, texto que explica e uma interface que respira.</p>
-    <a class="servico__acao" href="#contato" data-wa="Olá, Rafael! Quero um site profissional para o meu negócio.">Pedir orçamento <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.8 13.2 8 9 12.2"/></svg></a>
-  </div>
+    <!-- @secao experiencias -->
 
-  <div class="servicos__bloco servicos__bloco--dir" style="--i: 1" data-revela>
-    <p class="servicos__indice">02</p>
-    <h2 class="titulo">
-      <span class="linha"><span>Experiências</span></span>
-      <span class="linha"><span>em 3D.</span></span>
-    </h2>
-    <p class="corpo">Cenas interativas em WebGL que respondem ao mouse e à rolagem, com peso de página leve no bolso de quem visita.</p>
-    <a class="servico__acao" href="#contato" data-wa="Olá, Rafael! Quero uma experiência 3D no meu site.">Pedir orçamento <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.8 13.2 8 9 12.2"/></svg></a>
-  </div>
+    <!-- @secao portfolio -->
 
-  <div class="servicos__bloco servicos__bloco--esq" style="--i: 2" data-revela>
-    <p class="servicos__indice">03</p>
-    <h2 class="titulo">
-      <span class="linha"><span>Animação</span></span>
-      <span class="linha"><span>e movimento.</span></span>
-    </h2>
-    <p class="corpo">Entradas por tempo, transições de estado e microinterações nos botões: a página inteira em movimento, sem travar a rolagem.</p>
-    <a class="servico__acao" href="#contato" data-wa="Olá, Rafael! Quero animações e movimento no meu site.">Pedir orçamento <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.8 13.2 8 9 12.2"/></svg></a>
-  </div>
+    <!-- @secao processo -->
 
-  <div class="servicos__bloco servicos__bloco--dir" style="--i: 3" data-revela>
-    <p class="servicos__indice">04</p>
-    <h2 class="titulo">
-      <span class="linha"><span>Landing</span></span>
-      <span class="linha"><span>pages.</span></span>
-    </h2>
-    <p class="corpo">Uma página, uma ideia, uma conversão: oferta, prova e chamada clara para agir, feitas para campanha e lançamento.</p>
-    <a class="servico__acao" href="#contato" data-wa="Olá, Rafael! Quero uma landing page para uma campanha.">Pedir orçamento <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.8 13.2 8 9 12.2"/></svg></a>
-  </div>
+    <!-- @secao sobre -->
 
-  <div class="servicos__bloco servicos__bloco--esq" style="--i: 4" data-revela>
-    <p class="servicos__indice">05</p>
-    <h2 class="titulo">
-      <span class="linha"><span>Menus</span></span>
-      <span class="linha"><span>digitais.</span></span>
-    </h2>
-    <p class="corpo">Cardápio ou catálogo interativo, rápido no celular e fácil de atualizar quando o cardápio muda.</p>
-    <a class="servico__acao" href="#contato" data-wa="Olá, Rafael! Quero um menu digital para o meu negócio.">Pedir orçamento <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.8 13.2 8 9 12.2"/></svg></a>
-  </div>
+    <!-- @secao contato -->
 
-  <div class="servicos__bloco servicos__bloco--dir" style="--i: 5" data-revela>
-    <p class="servicos__indice">06</p>
-    <h2 class="titulo">
-      <span class="linha"><span>Projetos</span></span>
-      <span class="linha"><span>sob medida.</span></span>
-    </h2>
-    <p class="corpo">Sistemas, portais e integrações para o que não cabe em template. Do briefing ao código, feito para o seu caso.</p>
-    <a class="servico__acao" href="#contato" data-wa="Olá, Rafael! Tenho um projeto sob medida para conversar.">Pedir orçamento <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.8 13.2 8 9 12.2"/></svg></a>
-  </div>
-</section>
-
-
-    <!-- 3. EXPERIÊNCIAS DIGITAIS -->
-<section class="exp" id="experiencias" data-secao="experiencias">
-  <header class="exp__topo" data-revela>
-    <h2 class="titulo">
-      <span class="linha"><span>Experiências</span></span>
-      <span class="linha"><span>digitais.</span></span>
-    </h2>
-    <p class="corpo">Quando o site precisa ser lembrado, a interface vira cena: 3D, movimento e detalhe no lugar de banner e carrossel.</p>
-  </header>
-
-  <figure class="exp__foto exp__foto--ampla revela-suave">
-    <img src="./img/experiencia-3d-1280.webp"
-         srcset="./img/experiencia-3d-640.webp 640w, ./img/experiencia-3d-960.webp 960w, ./img/experiencia-3d-1280.webp 1280w, ./img/experiencia-3d-1920.webp 1920w"
-         sizes="100vw" width="1536" height="1024" loading="lazy" decoding="async"
-         alt="Composição 3D abstrata com esferas de vidro, painéis translúcidos e linhas de luz azul sobre fundo escuro">
-  </figure>
-
-  <div class="exp__legenda">
-    <h3 class="exp__mini-titulo">Cenas em 3D</h3>
-    <p class="corpo">WebGL em tempo real no navegador: o visitante gira, aproxima e explora — e a página continua leve para carregar e rolar.</p>
-  </div>
-
-  <div class="exp__par">
-    <figure class="exp__foto exp__foto--lado revela-suave">
-      <picture>
-        <source media="(max-width: 760px)" srcset="./img/experiencia-site-640.webp 640w, ./img/experiencia-site-960.webp 960w" sizes="100vw">
-        <img src="./img/experiencia-site-1280.webp"
-             srcset="./img/experiencia-site-640.webp 640w, ./img/experiencia-site-960.webp 960w, ./img/experiencia-site-1280.webp 1280w, ./img/experiencia-site-1920.webp 1920w"
-             sizes="(max-width: 760px) 100vw, 48vw" width="1536" height="1024" loading="lazy" decoding="async"
-             alt="Monitor exibindo um site escuro com rocha em 3D e linha de luz azul, em um estúdio com iluminação azul">
-      </picture>
-    </figure>
-    <div class="exp__texto revela-suave">
-      <h3 class="exp__titulo">Sites com atmosfera</h3>
-      <p class="corpo">Tipografia grande, luz e composição a serviço do conteúdo. A página respira, e o que importa aparece sem esforço.</p>
-      <a class="link" href="#servicos">Ver os serviços</a>
-    </div>
-  </div>
-</section>
-
-
-    <!-- 4. PORTFÓLIO: demonstrações conceituais, marcadas como tais; nenhum cliente ou projeto real -->
-<section class="portfolio" id="portfolio" data-secao="portfolio">
-  <header class="portfolio__topo" data-revela>
-    <h2 class="titulo">
-      <span class="linha"><span>Direção</span></span>
-      <span class="linha"><span>visual.</span></span>
-    </h2>
-    <div class="portfolio__nota">
-      <p class="corpo">Os trabalhos abaixo são <b>demonstrações conceituais</b>: peças criadas para mostrar direção de arte, movimento e interface. Não são projetos entregues a clientes.</p>
-    </div>
-  </header>
-
-  <ol class="obras">
-    <li class="obra">
-      <p class="obra__tipo">Experiência 3D <span class="obra__selo">Demonstração</span></p>
-      <h3 class="obra__nome">Aurora</h3>
-      <p class="obra__desc">Lançamento de produto com cena 3D interativa e movimento ao rolar.</p>
-      <a class="obra__acao" href="#contato" data-wa="Olá, Rafael! Vi a demonstração Aurora e quero uma experiência 3D assim.">Quero algo assim <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.8 13.2 8 9 12.2"/></svg></a>
-    </li>
-    <li class="obra">
-      <p class="obra__tipo">Landing page <span class="obra__selo">Demonstração</span></p>
-      <h3 class="obra__nome">Casa Vértice</h3>
-      <p class="obra__desc">Uma oferta, uma chamada e nada mais: layout de conversão para campanha.</p>
-      <a class="obra__acao" href="#contato" data-wa="Olá, Rafael! Vi a demonstração Casa Vértice e quero uma landing page assim.">Quero algo assim <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.8 13.2 8 9 12.2"/></svg></a>
-    </li>
-    <li class="obra">
-      <p class="obra__tipo">Menu digital <span class="obra__selo">Demonstração</span></p>
-      <h3 class="obra__nome">Mercado Bento</h3>
-      <p class="obra__desc">Cardápio interativo para o celular, com categorias e atualização simples.</p>
-      <a class="obra__acao" href="#contato" data-wa="Olá, Rafael! Vi a demonstração Mercado Bento e quero um menu digital assim.">Quero algo assim <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.8 13.2 8 9 12.2"/></svg></a>
-    </li>
-    <li class="obra">
-      <p class="obra__tipo">Site e animação <span class="obra__selo">Demonstração</span></p>
-      <h3 class="obra__nome">Pulso</h3>
-      <p class="obra__desc">Site institucional com tipografia em movimento e microinterações em cada botão.</p>
-      <a class="obra__acao" href="#contato" data-wa="Olá, Rafael! Vi a demonstração Pulso e quero um site com animação assim.">Quero algo assim <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.8 13.2 8 9 12.2"/></svg></a>
-    </li>
-  </ol>
-</section>
-
-
-    <!-- 5. PROCESSO: quatro passos com os números entrando desfocados -->
-<section class="processo" id="processo" data-secao="processo">
-  <header class="processo__topo" data-revela>
-    <h2 class="titulo">
-      <span class="linha"><span>Do primeiro traço</span></span>
-      <span class="linha"><span>ao site no ar.</span></span>
-    </h2>
-    <p class="corpo">Um caminho curto e combinado por escrito, sem surpresa no meio.</p>
-  </header>
-
-  <ol class="processo__lista">
-    <li class="passo" data-numero>
-      <p class="numero__valor">01</p>
-      <div class="passo__texto">
-        <h3 class="passo__titulo">Conversa</h3>
-        <p class="corpo">Entendo o negócio, o público e o que precisa acontecer. Uma conversa e um resumo por escrito antes de qualquer proposta.</p>
-      </div>
-    </li>
-    <li class="passo" data-numero>
-      <p class="numero__valor">02</p>
-      <div class="passo__texto">
-        <h3 class="passo__titulo">Direção</h3>
-        <p class="corpo">Protótipo visual com estrutura e texto antes do código, para decidir o rumo sem retrabalho.</p>
-      </div>
-    </li>
-    <li class="passo" data-numero>
-      <p class="numero__valor">03</p>
-      <div class="passo__texto">
-        <h3 class="passo__titulo">Construção</h3>
-        <p class="corpo">Desenvolvimento com revisões a cada etapa, testado em navegador de verdade no computador e no celular.</p>
-      </div>
-    </li>
-    <li class="passo" data-numero>
-      <p class="numero__valor">04</p>
-      <div class="passo__texto">
-        <h3 class="passo__titulo">Lançamento</h3>
-        <p class="corpo">Publicação, domínio e os ajustes finais. Depois, acompanhamento para o site crescer com o negócio.</p>
-      </div>
-    </li>
-  </ol>
-</section>
-
-
-    <!-- 6. SOBRE -->
-<section class="sobre" id="sobre" data-secao="sobre">
-  <div class="sobre__grade">
-    <div class="sobre__conteudo" data-revela>
-      <h2 class="titulo">
-        <span class="linha"><span>Por trás</span></span>
-        <span class="linha"><span>da RS.</span></span>
-      </h2>
-      <p class="corpo">A RS DIGITAL é o estúdio de Rafael Santos, desenvolvedor e designer. Quem conversa com você é quem desenha e quem programa — o mesmo olhar do primeiro rascunho ao último ajuste.</p>
-      <ul class="sobre__lista">
-        <li><span class="ponto" aria-hidden="true"></span>Uma pessoa responsável do começo ao fim.</li>
-        <li><span class="ponto" aria-hidden="true"></span>Escopo e prazo combinados por escrito.</li>
-        <li><span class="ponto" aria-hidden="true"></span>Código próprio, sem template.</li>
-      </ul>
-      <a class="botao" href="#contato" data-wa="Olá, Rafael! Vi a página da RS DIGITAL e quero conversar sobre o meu projeto."><span class="rola" data-texto="Conversar com o Rafael">Conversar com o Rafael</span></a>
-    </div>
-    <figure class="sobre__foto revela-suave">
-      <img src="./img/sobre-840.webp"
-           srcset="./img/sobre-560.webp 560w, ./img/sobre-840.webp 840w, ./img/sobre-1120.webp 1120w"
-           sizes="(max-width: 760px) 100vw, 42vw" width="1536" height="1024" loading="lazy" decoding="async"
-           alt="Estação de trabalho em um estúdio: notebook com a tela acesa, prancheta gráfica e luz azul sobre a mesa de madeira">
-    </figure>
-  </div>
-</section>
-
-
-    <!-- 7. CONTATO: o formulário abre o WhatsApp com a mensagem escrita; nada é guardado no site -->
-<section class="contato" id="contato" data-secao="contato">
-  <header class="contato__topo" data-revela>
-    <h2 class="titulo">
-      <span class="linha"><span>Vamos tirar</span></span>
-      <span class="linha"><span>do papel.</span></span>
-    </h2>
-    <p class="corpo">Conte o que você precisa. A conversa segue no WhatsApp, com escopo e prazo combinados por escrito antes de qualquer compromisso.</p>
-  </header>
-
-  <div class="contato__grade">
-    <form class="form" data-contato novalidate>
-      <div class="form__campos">
-        <label class="campo">
-          <span class="campo__rotulo">Seu nome</span>
-          <input class="campo__input" name="nome" type="text" autocomplete="name" maxlength="80" placeholder="Nome" aria-describedby="erro-nome">
-          <span class="campo__linha" aria-hidden="true"></span>
-          <span class="campo__erro" id="erro-nome" role="alert"></span>
-        </label>
-        <label class="campo">
-          <span class="campo__rotulo">Seu e-mail</span>
-          <input class="campo__input" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="voce@email.com" aria-describedby="erro-email">
-          <span class="campo__linha" aria-hidden="true"></span>
-          <span class="campo__erro" id="erro-email" role="alert"></span>
-        </label>
-      </div>
-      <label class="campo campo--mensagem">
-        <span class="campo__rotulo">O que você precisa</span>
-        <textarea class="campo__input" name="mensagem" rows="3" maxlength="600" placeholder="Site novo, experiência 3D, menu digital…" aria-describedby="erro-mensagem"></textarea>
-        <span class="campo__linha" aria-hidden="true"></span>
-        <span class="campo__erro" id="erro-mensagem" role="alert"></span>
-      </label>
-
-      <div class="form__pe">
-        <p class="form__nota">Ao enviar, o WhatsApp abre com a sua mensagem já escrita. Nada é guardado neste site.</p>
-        <button class="botao" type="submit"><span class="rola" data-texto="Abrir WhatsApp">Abrir WhatsApp</span></button>
-      </div>
-
-      <p class="form__aviso" data-wa-aviso tabindex="-1" hidden>O envio pelo WhatsApp ainda não está configurado. Preencha o número em <code>src/config.js</code>.</p>
-
-      <p class="form__ok" tabindex="-1" hidden><span class="ponto" aria-hidden="true"></span> WhatsApp aberto em outra aba. Se a janela não apareceu, <a class="link" data-ok-link href="#contato">abra por aqui</a>.</p>
-    </form>
-
-    <aside class="contato__direto" aria-label="Canais">
-      <p class="contato__rotulo">Direto com a RS</p>
-      <a class="link canal" href="#contato" data-wa="Olá, Rafael! Vim pelo site da RS DIGITAL e quero conversar sobre um projeto.">WhatsApp</a>
-      <a class="link canal is-pendente" href="#contato" data-canal="email">E-mail [preencher]</a>
-      <a class="link canal is-pendente" href="#contato" data-canal="instagram">Instagram [preencher]</a>
-      <p class="contato__nota">Seus dados de contato são usados apenas para responder a esta conversa.</p>
-    </aside>
-  </div>
-</section>
-
-
-    <!-- 8. FECHO -->
-<section class="fecho" data-secao="fecho" data-revela>
-  <div class="fecho__nome">
-    <span class="ponto ponto--vivo fecho__ponto" aria-hidden="true"></span>
-    <p class="fecho__marca">NO AR.</p>
-  </div>
-  <div class="fecho__linha" data-revela>
-    <p class="fecho__frase">A sua marca pronta para o mundo. Comece com uma conversa.</p>
-    <div class="fecho__acoes">
-      <a class="botao" href="#contato" data-wa="Olá, Rafael! Quero começar um projeto com a RS DIGITAL."><span class="rola" data-texto="Começar um projeto">Começar um projeto</span></a>
-      <a class="botao-seta" href="#contato" aria-label="Ir para o contato">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg>
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg>
-      </a>
-    </div>
-  </div>
-</section>
-
+    <!-- @secao fecho -->
   </main>
 
-  <footer class="rodape">
-  <div class="rodape__topo">
-    <a class="rodape__status" href="#contato" data-wa="Olá, Rafael! Vim pelo site da RS DIGITAL e quero conversar sobre um projeto.">
-      <span class="ponto ponto--vivo" aria-hidden="true"></span>
-      <span>Conversa pelo WhatsApp</span>
-    </a>
-    <nav class="rodape__cols" aria-label="Rodapé">
-      <div class="rodape__col">
-        <p class="rodape__titulo">Serviços</p>
-        <a class="link" href="#servicos">Sites profissionais</a>
-        <a class="link" href="#servicos">Experiências 3D</a>
-        <a class="link" href="#servicos">Animação</a>
-        <a class="link" href="#servicos">Landing pages</a>
-        <a class="link" href="#servicos">Menus digitais</a>
-      </div>
-      <div class="rodape__col">
-        <p class="rodape__titulo">Estúdio</p>
-        <a class="link" href="#sobre">Sobre</a>
-        <a class="link" href="#portfolio">Portfólio</a>
-        <a class="link" href="#processo">Processo</a>
-        <a class="link" href="#contato">Contato</a>
-      </div>
-      <div class="rodape__col">
-        <p class="rodape__titulo">Contato</p>
-        <a class="link" href="#contato" data-wa="Olá, Rafael! Vim pelo site da RS DIGITAL e quero conversar sobre um projeto.">WhatsApp</a>
-        <a class="link is-pendente" href="#contato" data-canal="email">E-mail [preencher]</a>
-        <a class="link is-pendente" href="#contato" data-canal="instagram">Instagram [preencher]</a>
-      </div>
-      <div class="rodape__col">
-        <p class="rodape__titulo">Informações</p>
-        <a class="link" href="./termos.html">Termos</a>
-        <a class="link" href="./privacidade.html">Privacidade</a>
-        <a class="link" href="#topo">Voltar ao topo</a>
-      </div>
-    </nav>
-  </div>
-  <div class="rodape__base">
-    <p class="rodape__legal"><span>© 2026 RS DIGITAL · Rafael Santos · Todos os direitos reservados.</span></p>
-    <div class="rodape__base-links">
-      <a class="link" href="./termos.html">Termos</a>
-      <a class="link" href="./privacidade.html">Privacidade</a>
-      <a class="link" href="#topo">Voltar ao topo</a>
-    </div>
-  </div>
-  <p class="palavra rodape__palavra" aria-hidden="true" data-palavra>DIGITAL</p>
-</footer>
-
+  <!-- @secao rodape -->
 
   <!-- botão flutuante do WhatsApp: só aparece quando o número está configurado (src/motion/whatsapp.js) -->
   <a class="wa-flutuante" data-wa="Olá, Rafael! Vim pelo site da RS DIGITAL e quero conversar sobre um projeto." aria-label="Conversar no WhatsApp" hidden>
@@ -478,5 +108,6 @@
     </filter>
   </svg>
 
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>

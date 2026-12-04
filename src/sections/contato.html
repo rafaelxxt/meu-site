@@ -1,0 +1,52 @@
+<!-- 7. CONTATO: o formulário abre o WhatsApp com a mensagem escrita; nada é guardado no site -->
+<section class="contato" id="contato" data-secao="contato">
+  <header class="contato__topo" data-revela>
+    <h2 class="titulo">
+      <span class="linha"><span>Vamos tirar</span></span>
+      <span class="linha"><span>do papel.</span></span>
+    </h2>
+    <p class="corpo">Conte o que você precisa. A conversa segue no WhatsApp, com escopo e prazo combinados por escrito antes de qualquer compromisso.</p>
+  </header>
+
+  <div class="contato__grade">
+    <form class="form" data-contato novalidate>
+      <div class="form__campos">
+        <label class="campo">
+          <span class="campo__rotulo">Seu nome</span>
+          <input class="campo__input" name="nome" type="text" autocomplete="name" maxlength="80" placeholder="Nome" aria-describedby="erro-nome">
+          <span class="campo__linha" aria-hidden="true"></span>
+          <span class="campo__erro" id="erro-nome" role="alert"></span>
+        </label>
+        <label class="campo">
+          <span class="campo__rotulo">Seu e-mail</span>
+          <input class="campo__input" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="voce@email.com" aria-describedby="erro-email">
+          <span class="campo__linha" aria-hidden="true"></span>
+          <span class="campo__erro" id="erro-email" role="alert"></span>
+        </label>
+      </div>
+      <label class="campo campo--mensagem">
+        <span class="campo__rotulo">O que você precisa</span>
+        <textarea class="campo__input" name="mensagem" rows="3" maxlength="600" placeholder="Site novo, experiência 3D, menu digital…" aria-describedby="erro-mensagem"></textarea>
+        <span class="campo__linha" aria-hidden="true"></span>
+        <span class="campo__erro" id="erro-mensagem" role="alert"></span>
+      </label>
+
+      <div class="form__pe">
+        <p class="form__nota">Ao enviar, o WhatsApp abre com a sua mensagem já escrita. Nada é guardado neste site.</p>
+        <button class="botao" type="submit"><span class="rola" data-texto="Abrir WhatsApp">Abrir WhatsApp</span></button>
+      </div>
+
+      <p class="form__aviso" data-wa-aviso tabindex="-1" hidden>O envio pelo WhatsApp ainda não está configurado. Preencha o número em <code>src/config.js</code>.</p>
+
+      <p class="form__ok" tabindex="-1" hidden><span class="ponto" aria-hidden="true"></span> WhatsApp aberto em outra aba. Se a janela não apareceu, <a class="link" data-ok-link href="#contato">abra por aqui</a>.</p>
+    </form>
+
+    <aside class="contato__direto" aria-label="Canais">
+      <p class="contato__rotulo">Direto com a RS</p>
+      <a class="link canal" href="#contato" data-wa="Olá, Rafael! Vim pelo site da RS DIGITAL e quero conversar sobre um projeto.">WhatsApp</a>
+      <a class="link canal is-pendente" href="#contato" data-canal="email">E-mail [preencher]</a>
+      <a class="link canal is-pendente" href="#contato" data-canal="instagram">Instagram [preencher]</a>
+      <p class="contato__nota">Seus dados de contato são usados apenas para responder a esta conversa.</p>
+    </aside>
+  </div>
+</section>

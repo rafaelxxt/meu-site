@@ -1,0 +1,68 @@
+/* 6. sobre: o texto à esquerda, a foto do estúdio à direita, esfumada no preto */
+.sobre {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  padding: 10vh 0;
+}
+.sobre__grade {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  align-items: center;
+  padding: 0 var(--margem);
+}
+.sobre__conteudo { grid-column: 1 / span 6; }
+.sobre__conteudo .corpo { margin-top: 24px; max-width: 42ch; }
+.sobre__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 30px;
+}
+.sobre__lista li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: var(--t-corpo);
+  line-height: 1.45;
+  color: var(--tinta);
+}
+.sobre__lista .ponto { width: 6px; height: 6px; }
+.sobre__conteudo .botao { margin-top: 38px; }
+
+.sobre__foto {
+  grid-column: 8 / span 5;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+}
+.sobre__foto img { width: 100%; height: 112%; object-fit: cover; object-position: 55% 50%; }
+@supports (animation-timeline: view()) {
+  .sobre__foto img {
+    animation: paralaxe-sobre linear both;
+    animation-timeline: view();
+  }
+}
+@keyframes paralaxe-sobre {
+  from { transform: translate3d(0, -5%, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@media (max-width: 760px) {
+  .sobre { display: block; min-height: 0; padding: 12vh 0 10vh; }
+  .sobre__grade { display: flex; flex-direction: column; align-items: stretch; }
+  .sobre__foto { order: -1; aspect-ratio: 4 / 3; margin-bottom: 40px; }
+  .sobre__foto img { object-position: 50% 45%; }
+  .sobre__conteudo .corpo { max-width: 36ch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sobre__foto img { animation: none; height: 100%; }
+}

@@ -1,0 +1,62 @@
+/* 5. processo: os quatro passos em linhas; o número chega com desfoque horizontal (numeros.js) */
+.processo {
+  padding: 18vh var(--margem) 16vh;
+}
+.processo__topo {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  align-items: end;
+  margin-bottom: clamp(42px, 7vh, 76px);
+}
+.processo__topo .titulo { grid-column: 1 / span 7; }
+.processo__topo .corpo { grid-column: 9 / span 4; max-width: 30ch; }
+
+.processo__lista { border-top: 1px solid var(--fio); }
+.passo {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  align-items: start;
+  padding: clamp(26px, 4.4vh, 44px) 0;
+  border-bottom: 1px solid var(--fio);
+}
+.numero__valor {
+  grid-column: 1 / span 2;
+  font-stretch: var(--larga);
+  font-weight: 400;
+  font-size: clamp(52px, 6.4vw, 104px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--tinta-3);
+}
+[data-numero] .numero__valor {
+  opacity: 0;
+  transform: translate3d(5%, 0, 0);
+}
+[data-numero].is-assentado .numero__valor { opacity: 1; transform: none; filter: none; }
+.passo__texto { grid-column: 4 / span 8; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gap); }
+.passo__titulo {
+  grid-column: 1 / span 3;
+  font-stretch: var(--titulo-largura);
+  font-weight: 450;
+  font-size: clamp(22px, 1.8vw, 30px);
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+.passo__texto .corpo { grid-column: 4 / span 5; max-width: 42ch; }
+
+@media (max-width: 760px) {
+  .processo { padding: 12vh var(--margem) 10vh; }
+  .processo__topo { display: block; }
+  .processo__topo .corpo { margin-top: 18px; }
+  .passo { grid-template-columns: auto 1fr; column-gap: 20px; }
+  .numero__valor { grid-column: 1; font-size: 46px; }
+  .passo__texto { grid-column: 2; display: block; }
+  .passo__texto .corpo { margin-top: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-numero] .numero__valor { opacity: 1; transform: none; transition: none; }
+}

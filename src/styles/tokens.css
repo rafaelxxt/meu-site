@@ -1,0 +1,63 @@
+/* RS DIGITAL — tokens. A página inteira usa só estas variáveis: trocar a paleta é mudar este arquivo (e a cor de fundo
+   do <head> do index.html). O azul é luz, nunca bloco: pontos do globo, fios em foco, microinterações, um halo atrás do
+   hero. O texto sobre o acento é sempre o azul-noite de --sobre-acento. */
+:root {
+  /* azul-noite (o degradê do hero continua pela página) */
+  --preto-topo: #070a10;
+  --preto: #090b10;
+  --preto-fim: #05070b;
+  --superficie: #11151d;
+  --fantasma: #141b28; /* palavra gigante em baixo contraste */
+
+  /* texto */
+  --tinta: #f8fafc;
+  --tinta-2: #94a3b8;
+  --tinta-3: #5b6678;
+  --fio: color-mix(in srgb, var(--tinta) 14%, transparent);
+  --fio-forte: color-mix(in srgb, var(--tinta) 30%, transparent);
+
+  /* o único acento: a luz dos pontos (o globo lê esta cor) */
+  --acento: #38bdf8;
+  --acento-claro: #e6f7ff;  /* o miolo dos pontos acesos */
+  --acento-escuro: #175a86; /* texto sobre superfícies claras do acento */
+  --acento-brilho: color-mix(in srgb, var(--acento) 45%, transparent);
+  --marca: #2563eb;         /* o azul da marca: só em halos de luz, nunca em bloco */
+  --sobre-acento: #04121d;  /* texto sobre o acento e sobre os botões claros */
+  --apagado: #1b2230;
+
+  /* tipo: uma família, eixo de largura */
+  --fonte: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --larga: 125%;
+  --titulo-largura: 118%;
+  --lead-largura: 108%;
+  --ui-largura: 104%;
+
+  --t-titulo: clamp(34px, 3.9vw, 64px);
+  --t-lead: clamp(20px, 1.95vw, 30px);
+  --t-corpo: clamp(15px, 1.12vw, 17px);
+  --t-ui: clamp(13px, 0.98vw, 15px);
+  --t-pequeno: 13px;
+
+  /* grade */
+  --margem: clamp(20px, 3.9vw, 72px);
+  --gap: clamp(14px, 1.65vw, 24px);
+  --coluna: calc((100vw - 2 * var(--margem) - 11 * var(--gap)) / 12);
+
+  /* curvas e tempos da marca */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-snap: cubic-bezier(0.3, 0.9, 0.2, 1);
+  --t-entra: 0.9s;
+  --t-micro: 0.45s;
+
+  --nav-h: 96px;
+  --raio: 999px;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --nav-h: 64px;
+    --t-titulo: clamp(30px, 8.6vw, 40px);
+    --t-lead: clamp(22px, 6.6vw, 28px);
+  }
+}

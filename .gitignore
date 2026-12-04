@@ -1,0 +1,7 @@
+node_modules/
+dist/
+fonte/
+.venv/
+_teste/
+# material de referência/backup que não entra no site
+arquivos/

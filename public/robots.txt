@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://rafaelxxt.github.io/meu-site/sitemap.xml
