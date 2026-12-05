@@ -9,8 +9,21 @@
   </header>
 
   <div class="avaliacoes__grade">
-    <div class="avaliacoes__lista" data-avaliacoes-lista aria-live="polite">
-      <p class="avaliacoes__estado" data-avaliacoes-estado>Carregando avaliações…</p>
+    <div class="avaliacoes__lista">
+      <div class="avaliacoes__resumo" data-avaliacoes-resumo hidden>
+        <p class="avaliacoes__media">
+          <span class="avaliacoes__nota" data-avaliacoes-media>0,0</span>
+          <span class="avaliacoes__de">de 5</span>
+        </p>
+        <div class="avaliacoes__resumo-lado">
+          <span class="avaliacoes__estrelas avaliacoes__estrelas--resumo" data-avaliacoes-estrelas aria-hidden="true"></span>
+          <p class="avaliacoes__contagem" data-avaliacoes-contagem></p>
+        </div>
+      </div>
+
+      <div class="avaliacoes__cards" data-avaliacoes-lista aria-live="polite">
+        <p class="avaliacoes__estado" data-avaliacoes-estado>Carregando avaliações…</p>
+      </div>
     </div>
 
     <form class="form avaliacoes__form" data-avaliacao-form novalidate>
@@ -62,7 +75,7 @@
 
       <div class="form__pe">
         <p class="form__nota">A avaliação aparece depois de aprovada. Nada é publicado na hora.</p>
-        <button class="botao" type="submit"><span class="rola" data-texto="Enviar avaliação">Enviar avaliação</span></button>
+        <button class="botao" type="submit" data-enviar><span class="rola" data-texto="Enviar avaliação">Enviar avaliação</span></button>
       </div>
 
       <p class="form__aviso" data-aviso role="alert" tabindex="-1" hidden></p>

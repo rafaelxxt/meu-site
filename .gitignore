@@ -10,3 +10,6 @@ _qa/
 # material de referência/backup que não entra no site
 arquivos/
 .neon
+
+.vercel
+.env*

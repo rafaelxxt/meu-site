@@ -9,9 +9,13 @@ export default async function handler(req, res) {
 
   const hash = process.env.ADMIN_SENHA_HASH;
   if (!hash || !process.env.SESSION_SECRET) {
-    return json(res, 503, { erro: 'Painel não configurado. Defina ADMIN_SENHA_HASH e SESSION_SECRET.' });
+    console.warn('admin/login: ADMIN_SENHA_HASH ou SESSION_SECRET ausente.');
+    return json(res, 503, { erro: 'Painel indisponível no momento.' });
   }
-  if (!db()) return json(res, 503, { erro: 'Banco de dados não configurado (DATABASE_URL).' });
+  if (!db()) {
+    console.warn('admin/login: DATABASE_URL ausente.');
+    return json(res, 503, { erro: 'Painel indisponível no momento.' });
+  }
 
   let dados;
   try {

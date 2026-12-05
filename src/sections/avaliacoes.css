@@ -1,4 +1,4 @@
-/* 7. avaliações: lista das aprovadas à esquerda, formulário à direita */
+/* 7. avaliações: média real e cartões de vidro em 3D à esquerda, formulário à direita */
 .avaliacoes {
   padding: 16vh var(--margem) 14vh;
 }
@@ -22,27 +22,150 @@
   grid-column: 1 / span 6;
   display: flex;
   flex-direction: column;
+  gap: 18px;
 }
+
+/* ---------- resumo: média e total reais das aprovadas ---------- */
+.avaliacoes__resumo {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 22px;
+  margin-bottom: 2px;
+  border: 1px solid color-mix(in srgb, var(--tinta) 9%, transparent);
+  border-radius: 16px;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--tinta) 6%, transparent), transparent 72%);
+  box-shadow:
+    0 26px 50px -38px rgba(0, 0, 0, .8),
+    inset 0 1px 0 color-mix(in srgb, var(--tinta) 7%, transparent);
+}
+.avaliacoes__resumo[hidden] { display: none; }
+.avaliacoes__media { display: flex; align-items: baseline; gap: 6px; }
+.avaliacoes__nota {
+  font-stretch: var(--larga);
+  font-weight: 450;
+  font-size: clamp(34px, 3.3vw, 46px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--tinta);
+}
+.avaliacoes__de {
+  font-stretch: var(--ui-largura);
+  font-size: var(--t-pequeno);
+  color: var(--tinta-3);
+}
+.avaliacoes__resumo-lado {
+  display: grid;
+  gap: 7px;
+  padding-left: 20px;
+  border-left: 1px solid var(--fio);
+}
+.avaliacoes__estrelas--resumo { display: block; }
+.avaliacoes__contagem { font-size: var(--t-pequeno); color: var(--tinta-2); }
+
+/* estrelas da média: base apagada e o cheio recortado na fração certa */
+.estrelas-media { position: relative; display: inline-block; height: 16px; vertical-align: top; }
+.estrelas-media__base,
+.estrelas-media__cheio { display: flex; gap: 4px; }
+.estrelas-media__base { color: color-mix(in srgb, var(--tinta) 20%, transparent); }
+.estrelas-media__cheio {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+  color: var(--acento);
+}
+.estrelas-media svg { width: 16px; height: 16px; flex: none; fill: currentColor; }
+
+/* ---------- cartões ---------- */
+.avaliacoes__cards { display: flex; flex-direction: column; gap: 18px; }
 .avaliacoes__estado {
   padding: 24px 0;
   border-top: 1px solid var(--fio);
   font-size: var(--t-ui);
   color: var(--tinta-3);
 }
+
 .avaliacao {
-  display: grid;
-  gap: 10px;
-  padding: 26px 0 30px;
-  border-top: 1px solid var(--fio);
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition: opacity 0.7s var(--ease-out), transform 0.85s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms);
 }
+.avaliacao.is-visivel { opacity: 1; transform: none; }
+
+.avaliacao__plano {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 0%;
+  position: relative;
+  display: grid;
+  gap: 16px;
+  padding: 26px 26px 24px;
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--tinta) 9%, transparent);
+  background: linear-gradient(155deg, color-mix(in srgb, var(--tinta) 7%, transparent), color-mix(in srgb, var(--tinta) 2.5%, transparent) 48%, transparent 85%);
+  box-shadow:
+    0 34px 60px -38px rgba(0, 0, 0, .85),
+    0 12px 26px -22px rgba(0, 0, 0, .6),
+    inset 0 1px 0 color-mix(in srgb, var(--tinta) 8%, transparent);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 0.6s var(--ease-out), border-color 0.4s var(--ease-snap), box-shadow 0.5s var(--ease-out);
+}
+/* a luz quente segue o cursor */
+.avaliacao__plano::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx) var(--my), color-mix(in srgb, var(--acento) 12%, transparent), transparent 62%);
+  opacity: 0;
+  transition: opacity 0.45s var(--ease-out);
+}
+.avaliacao__plano.is-inclinado {
+  transition: transform 120ms linear, border-color 0.4s var(--ease-snap), box-shadow 0.5s var(--ease-out);
+  border-color: color-mix(in srgb, var(--acento) 22%, transparent);
+  box-shadow:
+    0 46px 80px -42px rgba(0, 0, 0, .9),
+    0 0 0 1px color-mix(in srgb, var(--acento) 10%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--tinta) 12%, transparent);
+}
+.avaliacao__plano.is-inclinado::after { opacity: 1; }
+
+.avaliacao__topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .avaliacao__estrelas { display: flex; gap: 4px; color: var(--acento); }
 .avaliacao__estrelas svg { width: 14px; height: 14px; fill: currentColor; }
-.avaliacao__estrelas .vazia { color: var(--tinta-3); }
+.avaliacao__estrelas .vazia { color: color-mix(in srgb, var(--tinta) 20%, transparent); }
+.avaliacao__data {
+  font-stretch: var(--ui-largura);
+  font-size: var(--t-pequeno);
+  color: var(--tinta-3);
+  white-space: nowrap;
+}
 .avaliacao__texto {
-  max-width: 52ch;
+  max-width: 54ch;
   font-size: var(--t-corpo);
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--tinta-2);
+}
+.avaliacao__pe { display: flex; align-items: center; gap: 12px; padding-top: 2px; }
+.avaliacao__iniciais {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--acento) 26%, transparent);
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--acento) 20%, transparent), transparent 70%);
+  font-stretch: var(--ui-largura);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  color: var(--tinta);
 }
 .avaliacao__nome {
   font-stretch: var(--ui-largura);
@@ -50,6 +173,22 @@
   color: var(--tinta);
 }
 
+/* estrelas vivas só com mouse e fora da rolagem */
+@media (hover: hover) and (pointer: fine) {
+  :where(html:not(.is-scrolling)) .avaliacao:hover .avaliacao__estrelas svg:not(.vazia) {
+    animation: estrela-luz 2.6s var(--ease-io) infinite;
+  }
+  :where(html:not(.is-scrolling)) .avaliacao:hover .avaliacao__estrelas svg:nth-child(2) { animation-delay: 0.14s; }
+  :where(html:not(.is-scrolling)) .avaliacao:hover .avaliacao__estrelas svg:nth-child(3) { animation-delay: 0.28s; }
+  :where(html:not(.is-scrolling)) .avaliacao:hover .avaliacao__estrelas svg:nth-child(4) { animation-delay: 0.42s; }
+  :where(html:not(.is-scrolling)) .avaliacao:hover .avaliacao__estrelas svg:nth-child(5) { animation-delay: 0.56s; }
+}
+@keyframes estrela-luz {
+  0%, 100% { filter: none; }
+  50% { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--acento) 65%, transparent)); }
+}
+
+/* ---------- formulário ---------- */
 .avaliacoes__grade .avaliacoes__form { grid-column: 8 / span 5; }
 .estrelas { margin: 30px 0 0; padding: 0; border: 0; }
 .estrelas__fileira { display: flex; gap: 2px; margin-top: 6px; }
@@ -83,6 +222,17 @@
 .estrelas.is-erro .campo__erro { opacity: 1; }
 .estrelas.is-treme { animation: treme 0.42s var(--ease-snap); }
 
+/* enviando: o rótulo respira e o botão não aceita outro clique */
+.avaliacoes__form .botao.is-ocupado {
+  opacity: 0.72;
+  cursor: progress;
+}
+.avaliacoes__form .botao.is-ocupado .rola { animation: pulso-envio 1.4s var(--ease-io) infinite; }
+@keyframes pulso-envio {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
 .campo--isca {
   position: absolute;
   left: -9999px;
@@ -97,9 +247,24 @@
   .avaliacoes__grade { display: block; }
   .avaliacoes__lista { margin-bottom: 56px; }
   .avaliacoes__form { width: 100%; }
+  .avaliacao__plano { padding: 22px 20px 20px; }
 }
 
 @media (max-width: 760px) {
   .avaliacoes { padding: 12vh var(--margem) 10vh; }
   .avaliacoes__form .form__pe { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .avaliacoes__resumo { gap: 14px; padding: 16px 18px; }
+  .avaliacoes__resumo-lado { padding-left: 14px; }
+  .avaliacao__plano { backdrop-filter: blur(10px) saturate(120%); -webkit-backdrop-filter: blur(10px) saturate(120%); }
+  .avaliacao__texto { font-size: var(--t-ui); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avaliacao,
+  .avaliacao.is-visivel { opacity: 1; transform: none; transition: none; }
+  .avaliacao__plano,
+  .avaliacao__plano.is-inclinado { transform: none; transition: border-color 0.2s linear; }
+  .avaliacao__plano::after { display: none; }
+  .avaliacao .avaliacao__estrelas svg { animation: none !important; }
+  .avaliacoes__form .botao.is-ocupado .rola { animation: none; opacity: 1; }
 }

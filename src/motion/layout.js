@@ -104,20 +104,6 @@ export function medirSecoes() {
       aside: { x: caixa.left, w: caixa.width, top: caixa.top + window.scrollY, bottom: caixa.bottom + window.scrollY },
     };
   } else L.contato = null;
-  const fecho = document.querySelector('.fecho');
-  const marcaFecho = fecho?.querySelector('.fecho__marca');
-  const linhaFecho = fecho?.querySelector('.fecho__linha');
-  if (fecho && marcaFecho && linhaFecho) {
-    // a tinta de "NO AR." (não a caixa do bloco): o globo fica à direita dela
-    const tinta = document.createRange();
-    tinta.selectNodeContents(marcaFecho);
-    L.fecho = {
-      topo: docTop(fecho),
-      marcaDireita: tinta.getBoundingClientRect().right,
-      linhaTopo: docTop(linhaFecho),
-      linhaDireita: linhaFecho.getBoundingClientRect().right,
-    };
-  } else L.fecho = null;
   const rodape = document.querySelector('.rodape');
   L.rodape = rodape ? { topo: docTop(rodape), altura: rodape.offsetHeight } : null;
   L.doc = document.documentElement.scrollHeight;

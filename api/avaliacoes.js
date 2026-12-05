@@ -12,12 +12,17 @@ export default async function handler(req, res) {
   try {
     if (req.method === 'GET') {
       const linhas = await sql`
-        select id, nome, nota, comentario
+        select id, nome, nota, comentario, criado_em, aprovada_em
         from avaliacoes
         where status = 'aprovada'
         order by aprovada_em desc nulls last, criado_em desc
         limit 24`;
-      return json(res, 200, { avaliacoes: linhas });
+      // média e total reais de todas as aprovadas (a lista mostra só as 24 mais recentes)
+      const [resumo] = await sql`
+        select count(*)::int as total, coalesce(avg(nota), 0)::float as media
+        from avaliacoes
+        where status = 'aprovada'`;
+      return json(res, 200, { avaliacoes: linhas, resumo: resumo || { total: 0, media: 0 } });
     }
 
     let dados;
@@ -43,6 +48,14 @@ export default async function handler(req, res) {
     const isca = String(dados.site ?? '').trim();
     const decorrido = Number(dados.ms);
     const suspeita = isca !== '' || !Number.isFinite(decorrido) || decorrido < 2500;
+
+    // clique repetido / reenvio da mesma avaliação em poucos minutos: responde como enviada, sem duplicar
+    const [igual] = await sql`
+      select id from avaliacoes
+      where ip_hash = ${ip} and nome = ${valor.nome} and comentario = ${valor.comentario}
+        and criado_em > now() - interval '5 minutes'
+      limit 1`;
+    if (igual) return json(res, 201, { ok: true, repetida: true });
 
     await sql`
       insert into avaliacoes (nome, nota, comentario, status, ip_hash)

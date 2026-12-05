@@ -35,7 +35,7 @@ function quadros() {
   const r1 = L.r1;
   const b0 = serv.blocos[0].topo;
   if (celular) {
-    return [
+    const qs = [
       { s: 0, cx: W / 2, cy: cy0, r: r0, lat: -9, lon: -58 },
       { s: serv.topo - H * 0.15, cx: W / 2, cy: H * 0.33, r: r1, lat: -14, lon: -58 },
       { s: b0 - H * 0.55, cx: W / 2, cy: H * 0.33, r: r1, lat: 6, lon: -34 },
@@ -43,6 +43,9 @@ function quadros() {
       { s: b0 + H * 0.55, cx: W / 2, cy: -r1 - 80, r: r1, lat: 28, lon: 30 },
       { s: fim, cx: W / 2, cy: -r1 - 80, r: r1, lat: 32, lon: 60 },
     ];
+    // já fora, à direita e acima: fica oculto até o fim da página
+    qs.push({ s: fim + H * 0.05, cx: W + r1 + 100, cy: -r1 - 80, r: r1, lat: 32, lon: 60 });
+    return qs;
   }
   const qs = [
     { s: 0, cx: cx0, cy: cy0, r: r0, lat: -9, lon: -58 },
@@ -58,12 +61,10 @@ function quadros() {
 }
 
 // Segundo ato (computador): depois dos serviços o globo se esconde no canto direito e
-// volta duas vezes pelo canto — ao lado do título do contato e ao lado do "NO AR.".
-// Os vãos são medidos em layout.js; o globo entra e sai na horizontal, nunca cruza texto,
-// e o segundo vão termina antes da frase do fecho e do rodapé.
+// volta uma vez pelo canto, ao lado do título do contato. O vão é medido em layout.js;
+// o globo entra e sai na horizontal, nunca cruza texto.
 function segundoAto(qs, fim, W, H) {
   const c = L.contato;
-  const f = L.fecho;
   const passo = H * 0.06;
   let ultimo = qs[qs.length - 1].s;
   const bloco = (s, cx, cy, r, lat, lon) => {
@@ -92,25 +93,6 @@ function segundoAto(qs, fim, W, H) {
       bloco(sA + passo, cxH, cyH, rH, 8, -48);            // entra pelo canto, ao lado do título
       bloco(sb - passo, cxH, cyH, rH, 8, -48);
       bloco(sb, fora, cyH, rH, 8, -48);                   // sai antes do formulário chegar
-    }
-  }
-
-  // fecho: o vão à direita de "NO AR.", entre a coluna de canais e a frase
-  if (f) {
-    const acima = c ? c.aside.bottom : f.topo;
-    const rF = Math.min(H * 0.2, (f.linhaDireita - f.marcaDireita) / 2 - 20, (f.linhaTopo - acima) / 2 - H * 0.15);
-    const cyF = H * 0.5;
-    const sA = acima - cyF + rF;
-    const sB = f.linhaTopo - cyF - rF;
-    if (rF > 40 && sB - sA > H * 0.1 && sA - H * 0.16 > ultimo) {
-      const cxF = (f.marcaDireita + f.linhaDireita) / 2;
-      const fora = W + rF + 120;
-      bloco(sA - H * 0.16, fora, cyF, rF, -12, -40);
-      bloco(sA, fora, cyF, rF, -12, -40);
-      bloco(sA + H * 0.08, cxF, cyF, rF, -12, -40);       // entra pelo canto, ao lado do "NO AR."
-      bloco(sB - H * 0.08, cxF, cyF, rF, -12, -40);
-      bloco(sB, fora, cyF, rF, -12, -40);
-      bloco(sB + H * 0.4, fora, cyF, rF, -12, -40);       // fica fora até o fim da página
     }
   }
 }
@@ -155,9 +137,10 @@ export function criarCoreografia(globo) {
     // salto grande (âncora, recarregar no meio): o globo vai direto, sem atravessar a tela
     const salto = Math.abs(tela.y - ultimoY) > tela.h * 1.5;
     ultimoY = tela.y;
-    if (tela.celular && L.servicos?.blocos.length) {
+    if (tela.celular && L.servicos?.blocos.length && tela.y < L.servicos.topo + L.servicos.altura) {
       // no celular o primeiro serviço empurra o globo para cima e ele sai com ele:
-      // o globo nunca fica atrás de texto nem volta por cima dele
+      // o globo nunca fica atrás de texto nem volta por cima dele. Depois dos serviços
+      // o roteiro manda (o fecho pode ter o vão dele na direita).
       const topoNaTela = L.servicos.blocos[0].topo - tela.y;
       alvo.cy = Math.min(alvo.cy, topoNaTela - 28 - alvo.r);
     }
