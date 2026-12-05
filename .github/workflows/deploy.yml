@@ -32,9 +32,6 @@ jobs:
 
       - name: Build
         run: npm run build
-        env:
-          # GitHub Pages de projeto publica em /meu-site/; a Vercel usa a raiz
-          VITE_BASE: /meu-site/
 
       - name: Configurar Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
