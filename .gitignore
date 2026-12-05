@@ -9,3 +9,4 @@ _qa/
 .env.*.local
 # material de referência/backup que não entra no site
 arquivos/
+.neon

@@ -93,15 +93,25 @@ grep -rn "\[preencher" src public index.html rodape* 2>/dev/null
 
 ## Avaliações e admin (Vercel + Neon)
 
-1. **Banco**: crie um projeto no [Neon](https://neon.tech), copie a connection string e ponha em
-   `.env.local` (modelo em `.env.local.example`). Rode:
+1. **Banco**: crie um projeto no [Neon](https://neon.tech). O caminho recomendado é a CLI:
+
+   ```bash
+   npm i -g neon@latest
+   neon init -y --org-id <org> --project-id <projeto> --branch production --services postgres,auth
+   neon login      # abre o navegador e espera a autorização
+   neon deploy     # grava as variáveis no .env.local
+   ```
+
+   `neon deploy` escreve `DATABASE_URL` (pooler, para a aplicação), `DATABASE_URL_UNPOOLED` (direta,
+   para migração) e as variáveis do Neon Auth. Também dá para colar a connection string à mão em
+   `.env.local` (modelo em `.env.local.example`). Depois, rode:
 
    ```bash
    npm run banco
    ```
 
-   Ele aplica `db/schema.sql` (tabelas `avaliacoes` e `tentativas_login`). Também funciona colar o SQL no
-   editor do Neon.
+   Ele aplica `db/schema.sql` (tabelas `avaliacoes` e `tentativas_login`), preferindo
+   `DATABASE_URL_UNPOOLED`. Também funciona colar o SQL no editor do Neon.
 2. **Variáveis de ambiente** na Vercel (Project → Settings → Environment Variables):
 
    | variável | o que é |
@@ -153,5 +163,6 @@ https://rafaelxxt.github.io/meu-site/. Sem backend nesse destino.
   executa), estrelas certas, estado vazio, formulário (vazio, 201, 422, 429, 503), admin (login errado,
   login certo, contagem, aprovar com `x-rs-admin`, sair) e FAQ abrindo.
 - 1456×840, 768×1024 e 390×844 sem rolagem lateral; rodapé aponta para `#avaliacoes`, `#planos` e `#faq`.
-- **Não testado de ponta a ponta**: o fluxo real com Neon (sem credenciais neste ambiente) — o SQL,
-  a inserção e a aprovação reais precisam ser conferidos depois de configurar `DATABASE_URL`.
+- **Neon real (05/12/2026)**: schema aplicado na branch `production`; `GET /api/avaliacoes` devolveu 200,
+  `POST` devolveu 201 e criou a linha como `pendente`, e a linha de teste foi apagada em seguida.
+  Falta conferir na Vercel (variáveis de ambiente + deploy) e a aprovação pelo `/admin.html` em produção.

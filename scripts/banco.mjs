@@ -12,9 +12,10 @@ if (existsSync('.env.local')) {
   }
 }
 
-const url = process.env.DATABASE_URL;
+// schema é migração: usa a conexão direta (sem pooler), como recomenda a Neon
+const url = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
 if (!url) {
-  console.error('Defina DATABASE_URL em .env.local (connection string da Neon) ou no ambiente.');
+  console.error('Defina DATABASE_URL (ou DATABASE_URL_UNPOOLED) em .env.local — a connection string da Neon.');
   process.exit(1);
 }
 
