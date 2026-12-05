@@ -4,4 +4,4 @@ Disallow: /admin.html
 Disallow: /api/
 
 # Sitemap
-Sitemap: https://rafaelxxt.github.io/meu-site/sitemap.xml
+Sitemap: https://rsdigital.app.br/sitemap.xml

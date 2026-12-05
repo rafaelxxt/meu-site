@@ -7,7 +7,7 @@ export const config = {
   whatsapp: '5511994323042',
   email: 'sanyosrafael2@gmail.com',
   instagram: 'https://www.instagram.com/rafael_xxts/',
-  dominio: 'https://rafaelxxt.github.io/meu-site',
+  dominio: 'https://rsdigital.app.br',
 };
 
 /** verdadeiro quando o dado ainda não foi preenchido (vazio ou marcador [preencher]) */
