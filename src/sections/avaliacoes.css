@@ -1,0 +1,105 @@
+/* 7. avaliações: lista das aprovadas à esquerda, formulário à direita */
+.avaliacoes {
+  padding: 16vh var(--margem) 14vh;
+}
+.avaliacoes__topo {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  align-items: end;
+  margin-bottom: clamp(42px, 7vh, 76px);
+}
+.avaliacoes__topo .titulo { grid-column: 1 / span 6; }
+.avaliacoes__topo .corpo { grid-column: 8 / span 5; max-width: 40ch; }
+
+.avaliacoes__grade {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  align-items: start;
+}
+.avaliacoes__lista {
+  grid-column: 1 / span 6;
+  display: flex;
+  flex-direction: column;
+}
+.avaliacoes__estado {
+  padding: 24px 0;
+  border-top: 1px solid var(--fio);
+  font-size: var(--t-ui);
+  color: var(--tinta-3);
+}
+.avaliacao {
+  display: grid;
+  gap: 10px;
+  padding: 26px 0 30px;
+  border-top: 1px solid var(--fio);
+}
+.avaliacao__estrelas { display: flex; gap: 4px; color: var(--acento); }
+.avaliacao__estrelas svg { width: 14px; height: 14px; fill: currentColor; }
+.avaliacao__estrelas .vazia { color: var(--tinta-3); }
+.avaliacao__texto {
+  max-width: 52ch;
+  font-size: var(--t-corpo);
+  line-height: 1.6;
+  color: var(--tinta-2);
+}
+.avaliacao__nome {
+  font-stretch: var(--ui-largura);
+  font-size: var(--t-pequeno);
+  color: var(--tinta);
+}
+
+.avaliacoes__grade .avaliacoes__form { grid-column: 8 / span 5; }
+.estrelas { margin: 30px 0 0; padding: 0; border: 0; }
+.estrelas__fileira { display: flex; gap: 2px; margin-top: 6px; }
+.estrela {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+.estrela input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.estrela svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--tinta-3);
+  stroke-width: 1.3;
+  transition: fill var(--t-micro) var(--ease-snap), stroke var(--t-micro) var(--ease-snap);
+}
+.estrela input:checked + svg { fill: var(--acento); stroke: var(--acento); }
+:where(html:not(.is-scrolling)) .estrela:hover svg { stroke: var(--tinta-2); }
+.estrela:has(input:focus-visible) { outline: 1px solid var(--acento); outline-offset: 1px; border-radius: 50%; }
+.estrelas .campo__erro { position: static; display: block; height: 12px; transform: none; }
+.estrelas.is-erro .campo__erro { opacity: 1; }
+.estrelas.is-treme { animation: treme 0.42s var(--ease-snap); }
+
+.campo--isca {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@media (max-width: 980px) {
+  .avaliacoes__topo { display: block; }
+  .avaliacoes__topo .corpo { margin-top: 18px; }
+  .avaliacoes__grade { display: block; }
+  .avaliacoes__lista { margin-bottom: 56px; }
+  .avaliacoes__form { width: 100%; }
+}
+
+@media (max-width: 760px) {
+  .avaliacoes { padding: 12vh var(--margem) 10vh; }
+  .avaliacoes__form .form__pe { flex-direction: column; align-items: flex-start; gap: 18px; }
+}

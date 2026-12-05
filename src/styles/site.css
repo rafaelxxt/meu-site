@@ -12,5 +12,8 @@
 @import '../sections/portfolio.css';
 @import '../sections/processo.css';
 @import '../sections/sobre.css';
+@import '../sections/avaliacoes.css';
+@import '../sections/planos.css';
+@import '../sections/faq.css';
 @import '../sections/contato.css';
 @import '../sections/fecho.css';

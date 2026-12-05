@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-# Sitemap (troque [preencher-dominio] pelo domínio final):
-Sitemap: https://[preencher-dominio]/sitemap.xml

@@ -76,9 +76,11 @@ function segundoAto(qs, fim, W, H) {
   let sb = null;
   if (c) {
     const direita = c.aside.x + c.aside.w;
-    const rH = Math.min(H * 0.145, (direita - c.corpoDireita) / 2 - 12, (c.aside.top - c.fotoFim) / 2 - H * 0.08);
+    // a borda de cima é o início do contato: as seções que ficam entre o Sobre e ele
+    // ocupam a largura toda, e o globo não pode passar por cima delas
+    const rH = Math.min(H * 0.145, (direita - c.corpoDireita) / 2 - 12, (c.aside.top - c.topo) / 2 - H * 0.03);
     const cyH = H * 0.42;
-    const sA = c.fotoFim - cyH + rH;
+    const sA = c.topo - cyH + rH;
     sb = c.aside.top - cyH - rH;
     if (rH > 40 && sb - sA > H * 0.1 && sA - H * 0.5 > fim) {
       const cxH = (c.corpoDireita + direita) / 2;

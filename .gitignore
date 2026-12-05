@@ -3,5 +3,9 @@ dist/
 fonte/
 .venv/
 _teste/
+_qa/
+.env
+.env.local
+.env.*.local
 # material de referência/backup que não entra no site
 arquivos/

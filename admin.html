@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moderação de avaliações | RS DIGITAL</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#090b10">
+  <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml">
+  <style>
+    html { background: #090b10; }
+    body { margin: 0; }
+  </style>
+  <link rel="stylesheet" href="/src/admin/admin.css">
+</head>
+<body>
+  <main class="admin">
+    <header class="admin__topo">
+      <a class="admin__marca" href="./"><b>RS</b><span>DIGITAL</span></a>
+      <p class="admin__rotulo">Área restrita</p>
+      <h1>Avaliações</h1>
+      <p class="admin__sub">Aprove, rejeite ou exclua o que os clientes enviaram. Só as aprovadas aparecem no site.</p>
+    </header>
+
+    <section class="admin__acesso" data-acesso>
+      <form class="admin__form" data-login novalidate>
+        <label class="admin__campo">
+          <span>Senha</span>
+          <input type="password" name="senha" autocomplete="current-password" maxlength="200" required>
+        </label>
+        <button class="admin__botao" type="submit">Entrar</button>
+        <p class="admin__mensagem" data-login-erro role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section class="admin__painel" data-painel hidden>
+      <div class="admin__barra">
+        <p class="admin__contagem" data-contagem></p>
+        <button class="admin__sair" type="button" data-sair>Sair</button>
+      </div>
+      <p class="admin__mensagem" data-painel-erro role="alert" hidden></p>
+      <div class="admin__lista" data-lista></div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/admin/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+/* 9. perguntas frequentes: fios entre as perguntas, sinal de mais que vira menos */
+.faq {
+  padding: 12vh var(--margem) 14vh;
+}
+.faq__topo {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  align-items: end;
+  margin-bottom: clamp(38px, 6vh, 64px);
+}
+.faq__topo .titulo { grid-column: 1 / span 5; }
+.faq__topo .corpo { grid-column: 7 / span 5; max-width: 40ch; }
+
+.faq__lista { border-bottom: 1px solid var(--fio); }
+.faq__item { border-top: 1px solid var(--fio); }
+.faq__item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px 0;
+  list-style: none;
+  cursor: pointer;
+  font-stretch: var(--lead-largura);
+  font-size: clamp(17px, 1.4vw, 21px);
+  color: var(--tinta);
+  transition: color var(--t-micro) var(--ease-snap);
+}
+.faq__item summary::-webkit-details-marker { display: none; }
+:where(html:not(.is-scrolling)) .faq__item summary:hover { color: var(--tinta-2); }
+.faq__item summary:focus-visible { outline: 1px solid var(--acento); outline-offset: 6px; border-radius: 3px; }
+.faq__sinal { position: relative; flex: 0 0 auto; width: 14px; height: 14px; }
+.faq__sinal::before,
+.faq__sinal::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 14px;
+  height: 1.5px;
+  background: var(--tinta-2);
+  transition: transform var(--t-micro) var(--ease-snap), background var(--t-micro) var(--ease-snap);
+}
+.faq__sinal::after { transform: rotate(90deg); }
+.faq__item[open] .faq__sinal::after { transform: rotate(0deg); }
+.faq__item[open] .faq__sinal::before,
+.faq__item[open] .faq__sinal::after { background: var(--acento); }
+.faq__resposta p {
+  max-width: 62ch;
+  padding: 0 0 26px;
+  font-size: var(--t-corpo);
+  line-height: 1.6;
+  color: var(--tinta-2);
+  animation: faq-entra var(--t-micro) var(--ease-out);
+}
+@keyframes faq-entra {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 980px) {
+  .faq__topo { display: block; }
+  .faq__topo .corpo { margin-top: 18px; }
+}
+
+@media (max-width: 760px) {
+  .faq { padding: 10vh var(--margem) 10vh; }
+  .faq__item summary { padding: 22px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq__resposta p { animation: none; }
+}

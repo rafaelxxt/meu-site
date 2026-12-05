@@ -1,0 +1,72 @@
+<!-- 7. AVALIAÇÕES: as aprovadas aparecem na lista; o formulário envia para moderação -->
+<section class="avaliacoes" id="avaliacoes" data-secao="avaliacoes">
+  <header class="avaliacoes__topo" data-revela>
+    <h2 class="titulo">
+      <span class="linha"><span>Avaliações</span></span>
+      <span class="linha"><span>de clientes.</span></span>
+    </h2>
+    <p class="corpo">Quem já trabalhou com a RS conta como foi. Toda avaliação passa por moderação antes de aparecer aqui.</p>
+  </header>
+
+  <div class="avaliacoes__grade">
+    <div class="avaliacoes__lista" data-avaliacoes-lista aria-live="polite">
+      <p class="avaliacoes__estado" data-avaliacoes-estado>Carregando avaliações…</p>
+    </div>
+
+    <form class="form avaliacoes__form" data-avaliacao-form novalidate>
+      <label class="campo">
+        <span class="campo__rotulo">Seu nome</span>
+        <input class="campo__input" name="nome" type="text" autocomplete="name" maxlength="60" placeholder="Nome" aria-describedby="erro-av-nome">
+        <span class="campo__linha" aria-hidden="true"></span>
+        <span class="campo__erro" id="erro-av-nome" role="alert"></span>
+      </label>
+
+      <fieldset class="estrelas">
+        <legend class="campo__rotulo">Sua nota</legend>
+        <div class="estrelas__fileira">
+          <label class="estrela">
+            <input type="radio" name="nota" value="1" aria-label="1 estrela">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.4l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L1.6 7.5l5.8-.8z"/></svg>
+          </label>
+          <label class="estrela">
+            <input type="radio" name="nota" value="2" aria-label="2 estrelas">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.4l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L1.6 7.5l5.8-.8z"/></svg>
+          </label>
+          <label class="estrela">
+            <input type="radio" name="nota" value="3" aria-label="3 estrelas">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.4l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L1.6 7.5l5.8-.8z"/></svg>
+          </label>
+          <label class="estrela">
+            <input type="radio" name="nota" value="4" aria-label="4 estrelas">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.4l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L1.6 7.5l5.8-.8z"/></svg>
+          </label>
+          <label class="estrela">
+            <input type="radio" name="nota" value="5" aria-label="5 estrelas">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.4l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L1.6 7.5l5.8-.8z"/></svg>
+          </label>
+        </div>
+        <span class="campo__erro" id="erro-av-nota" role="alert"></span>
+      </fieldset>
+
+      <label class="campo campo--mensagem">
+        <span class="campo__rotulo">Seu comentário</span>
+        <textarea class="campo__input" name="comentario" rows="3" maxlength="600" placeholder="Como foi trabalhar com a RS?" aria-describedby="erro-av-comentario"></textarea>
+        <span class="campo__linha" aria-hidden="true"></span>
+        <span class="campo__erro" id="erro-av-comentario" role="alert"></span>
+      </label>
+
+      <!-- isca para robôs: quem preenche não é gente -->
+      <div class="campo--isca" aria-hidden="true">
+        <label>Não preencha <input type="text" name="site" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <div class="form__pe">
+        <p class="form__nota">A avaliação aparece depois de aprovada. Nada é publicado na hora.</p>
+        <button class="botao" type="submit"><span class="rola" data-texto="Enviar avaliação">Enviar avaliação</span></button>
+      </div>
+
+      <p class="form__aviso" data-aviso role="alert" tabindex="-1" hidden></p>
+      <p class="form__ok" data-ok role="status" tabindex="-1" hidden><span class="ponto" aria-hidden="true"></span> Recebemos sua avaliação. Ela aparece aqui depois da aprovação.</p>
+    </form>
+  </div>
+</section>

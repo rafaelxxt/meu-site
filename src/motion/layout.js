@@ -95,15 +95,12 @@ export function medirSecoes() {
   const contato = document.querySelector('.contato');
   const aside = contato?.querySelector('.contato__direto');
   const corpoTopo = contato?.querySelector('.contato__topo .corpo');
-  const fotoSobre = document.querySelector('.sobre__foto') || document.querySelector('.sobre');
   if (contato && aside && corpoTopo) {
     const caixa = aside.getBoundingClientRect();
     L.contato = {
       topo: docTop(contato),
       altura: contato.offsetHeight,
       corpoDireita: corpoTopo.getBoundingClientRect().right,
-      // acima de onde o globo pode aparecer no contato: o fim da foto do sobre
-      fotoFim: fotoSobre ? fotoSobre.getBoundingClientRect().bottom + window.scrollY : docTop(contato),
       aside: { x: caixa.left, w: caixa.width, top: caixa.top + window.scrollY, bottom: caixa.bottom + window.scrollY },
     };
   } else L.contato = null;

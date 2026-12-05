@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin.html
+Disallow: /api/
 
 # Sitemap
 Sitemap: https://rafaelxxt.github.io/meu-site/sitemap.xml

@@ -12,6 +12,7 @@ import { iniciarBarra } from './motion/barra.js';
 import { iniciarToque, montarRola } from './motion/toque.js';
 import { iniciarWhatsApp } from './motion/whatsapp.js';
 import { iniciarContato } from './motion/contato.js';
+import { iniciarAvaliacoes } from './motion/avaliacoes.js';
 import { iniciarNumeros } from './motion/numeros.js';
 
 const html = document.documentElement;
@@ -21,6 +22,7 @@ montarRola();
 prepararLinhas();
 iniciarWhatsApp();
 iniciarContato();
+iniciarAvaliacoes();
 medirTudo();
 // nada transiciona no primeiro quadro (a trava inline do <head>): libera depois de dois quadros
 requestAnimationFrame(() => requestAnimationFrame(() => html.classList.add('assentou')));
